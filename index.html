@@ -4,23 +4,24 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07182b">
   <meta name="description" content="GVI 寰创智研：全球金融、经济与科技企业研究平台。">
-  <meta property="og:title" content="GVI V6 — 寰创智研">
+  <meta property="og:title" content="GVI V6.1 — 寰创智研">
   <meta property="og:description" content="Global Financial & Venture Intelligence">
-  <title>GVI V6 — 寰创智研</title>
+  <title>GVI V6.1 — 寰创智研</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script defer src="config.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="v61.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">跳转到主要内容</a>
-  <div class="topline"><span class="pulse"></span><span data-i18n="topNotice">GVI V6 研究平台预览 · 演示数据与已连接来源明确区分</span><a href="#method" data-i18n="methodLink">数据与方法</a></div>
+  <div class="topline"><span class="pulse"></span><span data-i18n="topNotice">GVI V6.1 研究工作台预览 · 演示数据与已连接来源明确区分</span><a href="#method" data-i18n="methodLink">数据与方法</a></div>
   <header class="header">
     <div class="wrap header-inner">
       <a class="brand" href="#home" aria-label="GVI home"><span class="brand-icon">G</span><span><b>寰创智研</b><small>HUANCHUANG VENTURE RESEARCH</small></span></a>
       <button class="mobile-menu" id="mobileMenu" aria-label="Open menu" aria-expanded="false">☰</button>
       <nav id="nav" class="nav">
-        <a href="#markets" data-i18n="navMarkets">全球市场</a><a href="#economy" data-i18n="navEconomy">全球经济</a><a href="#calendar" data-i18n="navCalendar">经济日历</a><a href="#companies" data-i18n="navCompanies">上市公司</a><a href="#startups" data-i18n="navStartups">创业企业</a><a href="#news" data-i18n="navNews">金融新闻</a><a href="#research" data-i18n="navResearch">AI研究</a><a href="#reports" data-i18n="navReports">研究报告</a><a href="#workspace" data-i18n="navWorkspace">机构空间</a>
+        <a href="#markets" data-i18n="navMarkets">全球市场</a><a href="#economy" data-i18n="navEconomy">全球经济</a><a href="#calendar" data-i18n="navCalendar">经济日历</a><a href="#companies" data-i18n="navCompanies">上市公司</a><a href="#startups" data-i18n="navStartups">创业企业</a><a href="#news" data-i18n="navNews">金融新闻</a><a href="#research" data-i18n="navResearch">AI研究</a><a href="#v61" data-v61="navV61">V6.1工作台</a><a href="#reports" data-i18n="navReports">研究报告</a><a href="#workspace" data-i18n="navWorkspace">机构空间</a>
       </nav>
       <div class="header-actions"><select id="lang" aria-label="Language"><option value="zh">中文</option><option value="en">English</option><option value="ru">Русский</option></select><a class="btn btn-outline btn-sm" href="#contact" data-i18n="contact">联系 GVI</a></div>
     </div>
@@ -61,6 +62,48 @@
     <section class="section startup-section" id="startups"><div class="wrap"><div class="section-head"><div><div class="eyebrow dark"><span></span><span data-i18n="startupKicker">STARTUP INTELLIGENCE</span></div><h2 data-i18n-html="startupTitle">追踪科技创新，<em>研究创业生态。</em></h2></div><p data-i18n="startupIntro">全球创业企业数据库的起步结构，后续可接入经授权的企业和融资数据。</p></div><div class="startup-tools"><input id="startupSearch" type="search" placeholder="搜索示例企业或行业" data-i18n-placeholder="startupSearch"><select id="startupSector"><option value="all" data-i18n="allSectors">全部行业</option><option value="AI">AI</option><option value="Robotics">Robotics</option><option value="Semiconductors">Semiconductors</option><option value="Climate">Climate Tech</option></select></div><div class="startup-grid" id="startupGrid"><div class="empty-small" data-i18n="demoOnly">演示数据将在此显示，非真实企业资料。</div></div></div></section>
 
     <section class="section ai-section" id="research"><div class="wrap ai-layout"><div><div class="eyebrow"><span></span><span data-i18n="aiKicker">GVI AI RESEARCH DESK</span></div><h2 data-i18n-html="aiTitle">从一个问题，<em>开始一项研究。</em></h2><p data-i18n="aiIntro">未来接入服务器端 Gemini 与联网检索后，可帮助整理公开资料、分析宏观和企业信息，并生成带来源的研究初稿。</p><ul class="feature-list"><li data-i18n="aiFeature1">支持中文、英文、俄语研究问题</li><li data-i18n="aiFeature2">区分事实、推断和未知信息</li><li data-i18n="aiFeature3">保留来源链接与资料日期</li><li data-i18n="aiFeature4">重要内容需人工审核后发布</li></ul></div><div class="ai-box"><div class="ai-box-head"><div><span class="ai-orb">✦</span><b>GVI Research Assistant</b></div><span class="pill pending" id="aiStatus" data-i18n="aiDemo">演示界面</span></div><label for="researchQuestion" data-i18n="researchQuestion">输入研究问题</label><textarea id="researchQuestion" rows="5" placeholder="例如：比较中美俄工业机器人产业的发展趋势，并列出可核实来源。" data-i18n-placeholder="researchPlaceholder"></textarea><div class="ai-box-foot"><span data-i18n="noAdvice">不提供个性化投资建议或交易信号</span><button class="btn btn-primary" id="runResearch" data-i18n="runResearch">开始研究 ↗</button></div><div id="researchOutput" class="research-output" aria-live="polite"><span data-i18n="aiNotConnected">AI 后端尚未连接。配置服务器后，此处显示研究结果和引用来源。</span></div></div></div></section>
+
+
+    <section class="section v61-section" id="v61">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow dark"><span></span><span data-v61="kicker">GVI V6.1 RESEARCH OPERATIONS</span></div>
+            <h2 data-v61="title">研究工作台，<em>让流程真正运行。</em></h2>
+          </div>
+          <p data-v61="intro">四项可测试的研究与运营工具。连接服务器后启用AI团队和文档分析；数据质量可先在浏览器本地检查。</p>
+        </div>
+        <div class="v61-grid">
+          <article class="v61-card v61-card-primary">
+            <div class="v61-card-head"><div><span class="v61-icon">✦</span><div><h3 data-v61="agentsTitle">AI 多智能体研究团队</h3><p data-v61="agentsDesc">宏观、市场、创业与证据审查四个研究角色协同工作。</p></div></div><span class="pill pending" data-v61="serverRequired">需要后端</span></div>
+            <label for="v61AgentQuestion" data-v61="questionLabel">研究问题</label>
+            <textarea id="v61AgentQuestion" rows="4" data-v61-placeholder="agentPlaceholder" placeholder="例如：比较中美俄人工智能产业生态，并核对官方来源。"></textarea>
+            <div class="v61-actions"><button class="btn btn-primary" id="v61RunAgents" data-v61="runAgents">运行研究团队</button><span data-v61="agentsLimit">每次研究最多调用多个AI角色，请注意API费用。</span></div>
+            <div class="v61-output" id="v61AgentOutput" aria-live="polite" data-v61="agentsWaiting">等待输入研究问题。</div>
+          </article>
+          <article class="v61-card">
+            <div class="v61-card-head"><div><span class="v61-icon">▤</span><div><h3 data-v61="docsTitle">AI 文件阅读中心</h3><p data-v61="docsDesc">阅读 PDF、TXT、Markdown，提取要点、数据和待核实事项。</p></div></div><span class="pill pending" data-v61="ephemeral">临时处理</span></div>
+            <label class="v61-file-label" for="v61Document" data-v61="chooseFile">选择研究文件（最大 10 MB）</label>
+            <input id="v61Document" type="file" accept=".pdf,.txt,.md,application/pdf,text/plain,text/markdown">
+            <div class="v61-actions"><button class="btn btn-primary" id="v61AnalyzeDocument" data-v61="analyzeDocument">分析文件</button><span data-v61="docsPrivacy">文件在内存中处理，不保存原文。</span></div>
+            <div class="v61-output" id="v61DocumentOutput" aria-live="polite" data-v61="docsWaiting">选择文件后开始分析。</div>
+          </article>
+          <article class="v61-card">
+            <div class="v61-card-head"><div><span class="v61-icon">✓</span><div><h3 data-v61="qualityTitle">金融数据质量中心</h3><p data-v61="qualityDesc">检查缺失值、数值类型、年份重复、来源链接和时间字段。</p></div></div><span class="pill demo" data-v61="localApi">本地 / API</span></div>
+            <div class="v61-quality-stats" id="v61QualityStats"><div><b>—</b><span data-v61="seriesCount">指标序列</span></div><div><b>—</b><span data-v61="issueCount">待检查问题</span></div><div><b>—</b><span data-v61="qualityScore">质量评分</span></div></div>
+            <div class="v61-actions"><button class="btn btn-secondary" id="v61RunQuality" data-v61="runQuality">检查宏观数据快照</button><span data-v61="qualitySource">数据：data/market-data.json</span></div>
+            <div class="v61-output" id="v61QualityOutput" aria-live="polite" data-v61="qualityWaiting">尚未运行检查。</div>
+          </article>
+          <article class="v61-card">
+            <div class="v61-card-head"><div><span class="v61-icon">◉</span><div><h3 data-v61="opsTitle">安全与运营监控</h3><p data-v61="opsDesc">查看API健康状态、运行时间和公开运营统计。</p></div></div><span class="pill pending" data-v61="readOnly">只读状态</span></div>
+            <div class="v61-ops-grid" id="v61OpsStats"><div><span data-v61="apiStatus">API 状态</span><b>—</b></div><div><span data-v61="uptime">运行时间</span><b>—</b></div><div><span data-v61="requestCount">请求数</span><b>—</b></div><div><span data-v61="aiStatus">AI 服务</span><b>—</b></div></div>
+            <div class="v61-actions"><button class="btn btn-secondary" id="v61RefreshOps" data-v61="refreshOps">检查服务状态</button><span data-v61="opsAdminNote">敏感管理诊断需服务端管理员授权。</span></div>
+            <div class="v61-output" id="v61OpsOutput" aria-live="polite" data-v61="opsWaiting">尚未连接后端状态接口。</div>
+          </article>
+        </div>
+        <div class="v61-disclosure" data-v61="disclosure">V6.1 为研究工具原型。AI结果仅为研究草稿；用户上传文件不会被此接口持久保存。不要上传个人敏感信息或机构机密。所有数据、引用和结论在发布前必须人工审核。此平台不提供个性化投资建议或交易执行。</div>
+      </div>
+    </section>
 
     <section class="section report-section" id="reports"><div class="wrap"><div class="section-head"><div><div class="eyebrow dark"><span></span><span data-i18n="reportsKicker">RESEARCH LIBRARY</span></div><h2 data-i18n-html="reportsTitle">研究报告，<em>沉淀长期价值。</em></h2></div><p data-i18n="reportsIntro">正式报告应包含研究日期、数据口径、来源清单和风险说明。以下是报告类型入口。</p></div><div class="report-grid"><article class="card report-card"><span class="report-no">01 / MACRO</span><h3 data-i18n="report1">全球宏观经济观察</h3><p data-i18n="report1d">GDP、通胀、利率、贸易与经济周期。</p><span class="pill demo" data-i18n="template">报告模板</span></article><article class="card report-card"><span class="report-no">02 / EQUITY</span><h3 data-i18n="report2">上市公司研究</h3><p data-i18n="report2d">财务表现、业务结构、竞争环境与风险。</p><span class="pill demo" data-i18n="template">报告模板</span></article><article class="card report-card"><span class="report-no">03 / VENTURE</span><h3 data-i18n="report3">全球科技创业生态</h3><p data-i18n="report3d">技术趋势、初创企业、融资披露与商业模式。</p><span class="pill demo" data-i18n="template">报告模板</span></article></div></div></section>
 

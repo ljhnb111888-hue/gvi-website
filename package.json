@@ -1,10 +1,13 @@
 {
-  "name": "gvi-huanchuang-v6",
-  "version": "6.0.0",
+  "name": "gvi-huanchuang-v6-1",
+  "version": "6.1.0",
   "private": true,
-  "description": "GVI Huanchuang Venture Research integrated financial intelligence platform starter",
+  "description": "GVI Huanchuang V6.1 research operations platform starter",
   "scripts": {
     "validate": "python scripts/validate_project.py",
-    "update-data": "python scripts/update_data.py"
+    "update-data": "python scripts/update_data.py",
+    "validate:v61": "python scripts/validate_v61.py",
+    "test:backend": "npm --prefix backend test",
+    "check:backend": "npm --prefix backend run check"
   }
 }
