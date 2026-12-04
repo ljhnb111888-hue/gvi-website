@@ -1,0 +1,10 @@
+{
+  "name": "gvi-huanchuang-v6",
+  "version": "6.0.0",
+  "private": true,
+  "description": "GVI Huanchuang Venture Research integrated financial intelligence platform starter",
+  "scripts": {
+    "validate": "python scripts/validate_project.py",
+    "update-data": "python scripts/update_data.py"
+  }
+}

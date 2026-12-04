@@ -1,0 +1,10 @@
+{
+  "project": "GVI Huanchuang Venture Research",
+  "version": "6.0.0",
+  "built_at": "2026-12-05",
+  "package_type": "integrated starter project",
+  "archive_included": "archive/v3.1",
+  "v4_v5_status": "functional plans and scaffolding integrated; no separate prior V4/V5 code or proprietary datasets existed",
+  "included": ["V3.1 source archive", "V4 module manifest", "V5 module manifest", "V6 integrated frontend", "macro data updater", "GitHub Actions workflow", "Gemini API backend starter", "PostgreSQL schema", "OpenAPI contract", "docs", "demo data contracts"],
+  "not_included": ["licensed live stock quotes", "licensed news feed", "licensed economic calendar feed", "production user authentication", "production institution tenant isolation", "payment/billing", "production AI credentials", "proprietary financial datasets"]
+}

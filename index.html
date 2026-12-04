@@ -1,208 +1,74 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08182b">
-  <meta name="description" content="GVI 寰创智研：聚焦中国、美国与俄罗斯的全球股票市场、宏观经济和企业研究。">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="GVI — 寰创智研">
-  <meta property="og:description" content="全球市场、宏观经济与企业研究。">
-  <meta property="og:site_name" content="GVI Huanchuang Venture Research">
-  <title>GVI — 寰创智研</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07182b">
+  <meta name="description" content="GVI 寰创智研：全球金融、经济与科技企业研究平台。">
+  <meta property="og:title" content="GVI V6 — 寰创智研">
+  <meta property="og:description" content="Global Financial & Venture Intelligence">
+  <title>GVI V6 — 寰创智研</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <script defer src="config.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">跳转到主要内容</a>
-  <div class="announcement">
-    <span class="live-dot" aria-hidden="true"></span>
-    <span data-i18n="announcement">GVI 研究平台预览版 · 宏观数据自动更新测试中 · 股票行情待授权接入</span>
-    <a href="#method" data-i18n="announcementLink">数据说明</a>
-  </div>
-
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="GVI Home">
-        <span class="brand-mark">H</span>
-        <span class="brand-copy"><b>寰创智研</b><small>HUANCHUANG VENTURE RESEARCH</small></span>
-      </a>
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
-      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-        <a href="#markets" data-i18n="navMarkets">股票市场</a>
-        <a href="#economy" data-i18n="navEconomy">全球经济</a>
-        <a href="#companies" data-i18n="navCompanies">上市公司</a>
-        <a href="#research" data-i18n="navResearch">研究观点</a>
-        <a href="#method" data-i18n="navMethod">数据方法</a>
-        <a href="#about" data-i18n="navAbout">关于我们</a>
+  <div class="topline"><span class="pulse"></span><span data-i18n="topNotice">GVI V6 研究平台预览 · 演示数据与已连接来源明确区分</span><a href="#method" data-i18n="methodLink">数据与方法</a></div>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home" aria-label="GVI home"><span class="brand-icon">G</span><span><b>寰创智研</b><small>HUANCHUANG VENTURE RESEARCH</small></span></a>
+      <button class="mobile-menu" id="mobileMenu" aria-label="Open menu" aria-expanded="false">☰</button>
+      <nav id="nav" class="nav">
+        <a href="#markets" data-i18n="navMarkets">全球市场</a><a href="#economy" data-i18n="navEconomy">全球经济</a><a href="#calendar" data-i18n="navCalendar">经济日历</a><a href="#companies" data-i18n="navCompanies">上市公司</a><a href="#startups" data-i18n="navStartups">创业企业</a><a href="#news" data-i18n="navNews">金融新闻</a><a href="#research" data-i18n="navResearch">AI研究</a><a href="#reports" data-i18n="navReports">研究报告</a><a href="#workspace" data-i18n="navWorkspace">机构空间</a>
       </nav>
-      <div class="header-tools">
-        <label class="sr-only" for="languageSelect" data-i18n="languageLabel">选择语言</label>
-        <select id="languageSelect" aria-label="Language">
-          <option value="zh">中文</option>
-          <option value="en">English</option>
-          <option value="ru">Русский</option>
-        </select>
-        <a class="button button-small button-outline" href="#about" data-i18n="contactButton">联系我们</a>
-      </div>
+      <div class="header-actions"><select id="lang" aria-label="Language"><option value="zh">中文</option><option value="en">English</option><option value="ru">Русский</option></select><a class="btn btn-outline btn-sm" href="#contact" data-i18n="contact">联系 GVI</a></div>
     </div>
   </header>
-
   <main id="main">
-    <section class="hero">
-      <div class="hero-noise" aria-hidden="true"></div>
-      <div class="container hero-layout">
-        <div class="hero-copy">
-          <div class="eyebrow"><span></span><i data-i18n="heroEyebrow">GLOBAL FINANCIAL INTELLIGENCE</i></div>
-          <h1 data-i18n-html="heroTitle">理解全球市场，<em>看见经济脉络。</em></h1>
-          <p data-i18n="heroLead">聚焦中国、美国与俄罗斯，整合公开宏观指标、市场信息和上市公司披露，建立有来源、可追溯的研究平台。</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#economy"><span data-i18n="heroPrimary">探索全球经济</span><span aria-hidden="true">↗</span></a>
-            <a class="button button-quiet" href="#markets" data-i18n="heroSecondary">查看市场覆盖</a>
-          </div>
-          <div class="hero-assurance"><span class="status-dot"></span><span data-i18n="heroDisclaimer">研究信息原型 · 不提供交易或个性化投资建议</span></div>
-        </div>
-        <div class="hero-visual" aria-label="Three focus markets">
-          <div class="visual-top"><span>GVI / GLOBAL VIEW</span><span class="visual-live"><i></i><b data-i18n="monitoring">DATA MONITOR</b></span></div>
-          <div class="globe-stage">
-            <div class="globe-ring ring-one"></div><div class="globe-ring ring-two"></div><div class="globe-ring ring-three"></div>
-            <div class="globe-core"><span>GVI</span><small>GLOBAL<br>RESEARCH</small></div>
-            <span class="globe-tag tag-cn">CN <small>CHINA</small></span>
-            <span class="globe-tag tag-us">US <small>UNITED STATES</small></span>
-            <span class="globe-tag tag-ru">RU <small>RUSSIA</small></span>
-          </div>
-          <div class="visual-bottom"><div><b>03</b><span data-i18n="focusMarkets">重点市场</span></div><div><b>03</b><span data-i18n="siteLanguages">研究语言</span></div><div><b>01</b><span data-i18n="researchMission">研究使命</span></div></div>
-        </div>
+    <section class="hero" id="home"><div class="hero-grid"></div><div class="wrap hero-layout">
+      <div class="hero-text"><div class="eyebrow"><span></span><span data-i18n="heroKicker">GLOBAL FINANCIAL & VENTURE INTELLIGENCE</span></div>
+        <h1 data-i18n-html="heroTitle">理解全球市场。<em>研究经济与创新。</em></h1>
+        <p data-i18n="heroDesc">连接中国、美国与俄罗斯的公开市场信息、宏观经济数据、上市公司披露与科技创业生态。让每项研究都有来源、有时间、有边界。</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#research" data-i18n="startResearch">进入 AI 研究中心 <span>↗</span></a><a class="btn btn-ghost" href="#economy" data-i18n="exploreData">探索全球数据</a></div>
+        <div class="hero-foot"><span class="safe-dot"></span><span data-i18n="heroFoot">研究与信息工具 · 非交易平台 · 不提供个性化投资建议</span></div>
       </div>
-      <div class="container hero-bottom"><span data-i18n="heroFoot">独立研究 · 多市场视角 · 来源透明</span><span>CHINA <i>•</i> UNITED STATES <i>•</i> RUSSIA</span></div>
-    </section>
+      <div class="hero-panel"><div class="panel-top"><span>GVI / GLOBAL OVERVIEW</span><span class="tag tag-blue" data-i18n="preview">V6 PREVIEW</span></div><div class="orbital"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div><div class="earth"><b>GVI</b><small>GLOBAL<br>INTELLIGENCE</small></div><span class="orbit-label cn">CN <i>CHINA</i></span><span class="orbit-label us">US <i>UNITED STATES</i></span><span class="orbit-label ru">RU <i>RUSSIA</i></span></div><div class="panel-bottom"><div><b>03</b><small data-i18n="focusMarkets">重点市场</small></div><div><b>09</b><small data-i18n="modules">业务模块</small></div><div><b>03</b><small data-i18n="languages">研究语言</small></div></div></div>
+    </div></section>
+    <section class="ticker"><div class="wrap ticker-inner"><span data-i18n="platformScope">平台范围</span><b>MARKETS</b><i>•</i><b>MACRO</b><i>•</i><b>COMPANIES</b><i>•</i><b>VENTURE</b><i>•</i><b>AI RESEARCH</b><span class="ticker-note" data-i18n="tickerNote">公开信息优先 · 数据授权优先</span></div></section>
 
-    <section class="trust-strip" aria-label="Platform scope">
-      <div class="container trust-grid">
-        <div><small data-i18n="scopeLabel">研究范围</small><b data-i18n="scopeValue">股票市场与全球经济</b></div>
-        <div><small data-i18n="sourceLabel">数据原则</small><b data-i18n="sourceValue">官方来源优先</b></div>
-        <div><small data-i18n="refreshLabel">更新方式</small><b data-i18n="refreshValue">自动检查 · 人工核验</b></div>
-        <div><small data-i18n="languagesLabel">服务语言</small><b>中文 / EN / RU</b></div>
-      </div>
-    </section>
+    <section class="section" id="markets"><div class="wrap"><div class="section-head"><div><div class="eyebrow dark"><span></span><span data-i18n="marketKicker">GLOBAL MARKET MONITOR</span></div><h2 data-i18n-html="marketTitle">三大市场，<em>统一研究入口。</em></h2></div><p data-i18n="marketIntro">目前提供市场基准与官方数据入口。未接入授权行情的项目明确标注，不展示虚构价格。</p></div>
+      <div class="market-cards">
+        <article class="card market-card"><div class="card-top"><span class="flag">🇨🇳</span><span class="pill pending" data-i18n="quotePending">行情待授权接入</span></div><small data-i18n="china">中国市场</small><h3>上证综指</h3><span class="symbol">000001 · SSE</span><div class="quote"><b>—</b><span data-i18n="noQuote">暂无授权行情</span></div><div class="card-foot"><span data-i18n="priceStatus">价格状态</span><b data-i18n="notConnected">未连接</b></div><a class="text-link" href="https://www.sse.com.cn/" target="_blank" rel="noopener">上海证券交易所 ↗</a></article>
+        <article class="card market-card"><div class="card-top"><span class="flag">🇺🇸</span><span class="pill pending" data-i18n="quotePending">行情待授权接入</span></div><small data-i18n="usa">美国市场</small><h3>S&amp;P 500</h3><span class="symbol">SPX · INDEX</span><div class="quote"><b>—</b><span data-i18n="noQuote">暂无授权行情</span></div><div class="card-foot"><span data-i18n="priceStatus">价格状态</span><b data-i18n="notConnected">未连接</b></div><a class="text-link" href="https://www.spglobal.com/spdji/en/indices/equity/sp-500/" target="_blank" rel="noopener">S&amp;P DJI ↗</a></article>
+        <article class="card market-card"><div class="card-top"><span class="flag">🇷🇺</span><span class="pill pending" data-i18n="quotePending">行情待授权接入</span></div><small data-i18n="russia">俄罗斯市场</small><h3>MOEX Russia Index</h3><span class="symbol">IMOEX · MOEX</span><div class="quote"><b>—</b><span data-i18n="noQuote">暂无授权行情</span></div><div class="card-foot"><span data-i18n="priceStatus">价格状态</span><b data-i18n="notConnected">未连接</b></div><a class="text-link" href="https://www.moex.com/" target="_blank" rel="noopener">MOEX ↗</a></article>
+      </div><div class="notice"><b>ⓘ</b><span data-i18n="marketDisclosure">股票行情展示、缓存和再分发可能需要交易所或供应商授权。接入前须确认市场覆盖、延迟等级和公开网站使用权。</span></div>
+    </div></section>
 
-    <section class="section markets-section" id="markets">
-      <div class="container">
-        <div class="section-heading">
-          <div><div class="eyebrow eyebrow-dark"><span></span><i data-i18n="marketsEyebrow">MARKET MONITOR</i></div><h2 data-i18n-html="marketsTitle">三大市场，<em>同一研究视角。</em></h2></div>
-          <p data-i18n="marketsLead">展示重点市场基准与官方信息入口。股票行情暂未接入授权数据源，因此不会显示模拟或虚构价格。</p>
-        </div>
-        <div class="market-grid">
-          <article class="market-card">
-            <div class="market-card-head"><span class="market-flag">🇨🇳</span><span class="feed-badge feed-pending" data-i18n="feedPending">行情源待接入</span></div>
-            <div class="market-region" data-i18n="chinaMarket">中国市场</div>
-            <h3>上证综指</h3><div class="market-symbol">000001 · SSE</div>
-            <div class="quote-placeholder"><b>—</b><span data-i18n="quoteUnavailable">暂无授权行情</span></div>
-            <div class="market-card-foot"><span data-i18n="priceData">价格数据</span><b data-i18n="notConnected">未连接</b></div>
-            <a class="text-link" href="https://www.sse.com.cn/" target="_blank" rel="noopener noreferrer" data-i18n="officialSource">交易所官方信息 ↗</a>
-          </article>
-          <article class="market-card">
-            <div class="market-card-head"><span class="market-flag">🇺🇸</span><span class="feed-badge feed-pending" data-i18n="feedPending">行情源待接入</span></div>
-            <div class="market-region" data-i18n="usMarket">美国市场</div>
-            <h3>S&amp;P 500</h3><div class="market-symbol">SPX · INDEX</div>
-            <div class="quote-placeholder"><b>—</b><span data-i18n="quoteUnavailable">暂无授权行情</span></div>
-            <div class="market-card-foot"><span data-i18n="priceData">价格数据</span><b data-i18n="notConnected">未连接</b></div>
-            <a class="text-link" href="https://www.spglobal.com/spdji/en/indices/equity/sp-500/" target="_blank" rel="noopener noreferrer" data-i18n="officialSource">指数官方信息 ↗</a>
-          </article>
-          <article class="market-card">
-            <div class="market-card-head"><span class="market-flag">🇷🇺</span><span class="feed-badge feed-pending" data-i18n="feedPending">行情源待接入</span></div>
-            <div class="market-region" data-i18n="ruMarket">俄罗斯市场</div>
-            <h3>MOEX Russia Index</h3><div class="market-symbol">IMOEX · MOEX</div>
-            <div class="quote-placeholder"><b>—</b><span data-i18n="quoteUnavailable">暂无授权行情</span></div>
-            <div class="market-card-foot"><span data-i18n="priceData">价格数据</span><b data-i18n="notConnected">未连接</b></div>
-            <a class="text-link" href="https://www.moex.com/" target="_blank" rel="noopener noreferrer" data-i18n="officialSource">交易所官方信息 ↗</a>
-          </article>
-        </div>
-        <div class="notice notice-light"><span class="notice-icon">i</span><p data-i18n="marketNotice">行情和指数数据可能涉及交易所授权、展示权及再分发限制。接入前须核实供应商的市场覆盖、延迟等级和公开网站使用许可。</p></div>
-      </div>
-    </section>
+    <section class="section economy" id="economy"><div class="wrap"><div class="section-head light"><div><div class="eyebrow"><span></span><span data-i18n="macroKicker">GLOBAL MACRO INTELLIGENCE</span></div><h2 data-i18n-html="macroTitle">宏观数据，<em>解释经济变化。</em></h2></div><p data-i18n="macroIntro">世界银行公开年度指标自动更新。每条观测显示统计年份；抓取时间不代表数据发布时间。</p></div>
+      <div class="toolbar"><div><span class="status-pip"></span><span data-i18n="worldBank">来源：世界银行 Indicators API</span></div><div class="toolbar-right"><span><span data-i18n="checkedAt">检查时间</span> <b id="checkedAt">—</b></span><button class="btn btn-glass btn-sm" id="reloadMacro" data-i18n="reload">重新读取</button><button class="btn btn-glass btn-sm" id="downloadCsv" data-i18n="downloadCsv">导出 CSV</button></div></div>
+      <div class="macro-grid" id="macroGrid" aria-live="polite"><div class="macro-placeholder">正在读取公开数据…</div></div>
+      <div class="chart-wrap"><div class="chart-header"><div><small data-i18n="historyTrend">历史趋势</small><h3 data-i18n="compareMacro">宏观指标对比</h3></div><div class="chart-controls"><select id="indicatorSelect" aria-label="Indicator"><option value="gdp_growth">GDP 增长率</option><option value="inflation">CPI 通胀</option><option value="unemployment">失业率</option></select><select id="countrySelect" aria-label="Country"><option value="all">中国 / 美国 / 俄罗斯</option><option value="CHN">中国</option><option value="USA">美国</option><option value="RUS">俄罗斯</option></select></div></div><div id="macroChart" class="chart"><p class="muted" data-i18n="chartHint">获取数据后显示历史趋势。当前文件若尚无数据，将显示空状态。</p></div><div class="chart-foot"><span data-i18n="chartSource">数据：世界银行公开年度指标</span><span data-i18n="chartCaveat">年度数据，可能延迟或修订</span></div></div>
+      <div class="source-row"><span data-i18n="sourceStatus">数据来源状态</span><b id="sourceStatus">—</b><a href="https://data.worldbank.org/" target="_blank" rel="noopener">World Bank ↗</a></div>
+    </div></section>
 
-    <section class="section economy-section" id="economy">
-      <div class="container">
-        <div class="section-heading section-heading-light">
-          <div><div class="eyebrow"><span></span><i data-i18n="economyEyebrow">GLOBAL MACRO DASHBOARD</i></div><h2 data-i18n-html="economyTitle">从宏观数据，<em>理解经济变化。</em></h2></div>
-          <p data-i18n="economyLead">自动整理中国、美国和俄罗斯的年度经济指标。每个数据点保留观测年份；年度统计不是实时行情。</p>
-        </div>
-        <div class="data-toolbar">
-          <div class="source-indicator"><span class="status-dot"></span><span data-i18n="macroSource">数据来源：世界银行 Indicators API</span></div>
-          <div class="toolbar-actions"><span class="data-updated"><span data-i18n="lastChecked">最近检查</span> <b id="lastUpdated">—</b></span><button class="button button-compact button-glass" id="refreshData" type="button"><span aria-hidden="true">↻</span><span data-i18n="refresh">重新读取</span></button><button class="button button-compact button-glass" id="exportCsv" type="button"><span aria-hidden="true">↓</span><span data-i18n="exportCsv">导出 CSV</span></button></div>
-        </div>
-        <div class="macro-grid" id="macroGrid" aria-live="polite">
-          <article class="macro-card skeleton"><div class="skeleton-line wide"></div><div class="skeleton-line"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></article>
-          <article class="macro-card skeleton"><div class="skeleton-line wide"></div><div class="skeleton-line"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></article>
-          <article class="macro-card skeleton"><div class="skeleton-line wide"></div><div class="skeleton-line"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></article>
-        </div>
-        <div class="macro-meta"><span id="macroStatus" data-i18n="loadingMacro">正在读取数据文件…</span><span data-i18n="annualNote">GDP、通胀与失业率为年度统计，不是实时市场数据。</span></div>
+    <section class="section" id="calendar"><div class="wrap"><div class="section-head"><div><div class="eyebrow dark"><span></span><span data-i18n="calendarKicker">ECONOMIC CALENDAR</span></div><h2 data-i18n-html="calendarTitle">关注重要的<em>数据发布时间。</em></h2></div><p data-i18n="calendarIntro">本模块预留官方日历数据接口。未接入可靠来源前不显示虚构事件或预期值。</p></div><div class="empty-state"><div class="empty-icon">◷</div><h3 data-i18n="calendarEmpty">经济日历数据源待连接</h3><p data-i18n="calendarEmptyDesc">未来展示事件名称、国家、计划发布时间、实际值、前值、来源和时区。</p><span class="pill pending" data-i18n="connectorPlaceholder">接口预留</span></div></div></section>
 
-        <div class="trend-panel">
-          <div class="trend-heading"><div><span class="mini-eyebrow" data-i18n="trendEyebrow">HISTORICAL SERIES</span><h3 data-i18n="trendTitle">宏观指标历史趋势</h3><p data-i18n="trendLead">选择国家和指标，查看世界银行公开数据中的历史变化。</p></div>
-            <div class="trend-controls"><label><span class="sr-only" data-i18n="countryLabel">国家</span><select id="trendCountry"><option value="CHN" data-i18n="china">中国</option><option value="USA" data-i18n="usa">美国</option><option value="RUS" data-i18n="russia">俄罗斯</option></select></label><label><span class="sr-only" data-i18n="indicatorLabel">指标</span><select id="trendIndicator"><option value="gdp_growth" data-i18n="gdpGrowth">GDP 增长率</option><option value="inflation" data-i18n="inflation">通胀率</option><option value="unemployment" data-i18n="unemployment">失业率</option></select></label></div>
-          </div>
-          <div class="chart-wrap" id="trendChart" role="img" aria-label="Macro trend chart"><div class="chart-empty" data-i18n="chartEmpty">运行数据更新工作流后，此处显示历史趋势。</div></div>
-          <div class="chart-legend"><span><i></i><b id="chartMetricName" data-i18n="gdpGrowth">GDP 增长率</b></span><span id="chartPeriod">—</span></div>
-        </div>
+    <section class="section news-section" id="news"><div class="wrap"><div class="section-head"><div><div class="eyebrow dark"><span></span><span data-i18n="newsKicker">FINANCIAL NEWS INTELLIGENCE</span></div><h2 data-i18n-html="newsTitle">市场动态，<em>来源清晰。</em></h2></div><p data-i18n="newsIntro">新闻模块预留RSS或授权新闻API接口。转载、摘要和翻译须遵守来源许可和版权要求。</p></div><div class="empty-state"><div class="empty-icon">⌁</div><h3 data-i18n="newsEmpty">尚未连接新闻数据源</h3><p data-i18n="newsEmptyDesc">接入后显示标题、来源、发布时间、事件日期、摘要和原文链接。</p><span class="pill pending" data-i18n="connectorPlaceholder">接口预留</span></div></div></section>
 
-        <div class="fred-panel" id="fredPanel">
-          <div class="fred-intro"><span class="mini-eyebrow">FRED · UNITED STATES</span><h3 data-i18n="fredTitle">美国高频经济指标</h3><p data-i18n="fredDesc">可选接入美国联邦储备经济数据库。API 密钥应保存在 GitHub Secrets，不得写入前端代码。</p></div>
-          <div class="fred-grid" id="fredGrid"><div class="fred-empty" data-i18n="fredNotConfigured">尚未配置 FRED API 密钥。</div></div>
-        </div>
-      </div>
-    </section>
+    <section class="section company-section" id="companies"><div class="wrap"><div class="section-head"><div><div class="eyebrow dark"><span></span><span data-i18n="companyKicker">COMPANY INTELLIGENCE</span></div><h2 data-i18n-html="companyTitle">理解企业，<em>不只看代码。</em></h2></div><p data-i18n="companyIntro">从官方申报文件、年度报告和企业披露出发。示例卡片仅用于展示界面结构。</p></div><div class="company-grid" id="companyGrid"><article class="card company-card"><span class="pill demo">DEMO</span><h3>Sample Technology Co.</h3><p>示例企业资料 · 不是真实公司</p><div class="company-meta"><span>US</span><span>Technology</span><span>Source: demo</span></div></article></div><div class="section-link"><a class="text-link" href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener">SEC EDGAR 官方披露搜索 ↗</a></div></div></section>
 
-    <section class="section companies-section" id="companies">
-      <div class="container">
-        <div class="section-heading"><div><div class="eyebrow eyebrow-dark"><span></span><i data-i18n="companiesEyebrow">COMPANY RESEARCH</i></div><h2 data-i18n-html="companiesTitle">从市场数据，<em>走向企业研究。</em></h2></div><p data-i18n="companiesLead">从官方披露开始建立上市公司资料库。首期提供权威信息入口，不展示未经核实的估值或投资评级。</p></div>
-        <div class="company-grid">
-          <article class="company-card"><div class="company-card-top"><span class="company-flag">🇨🇳</span><span class="company-market">CHINA · A-SHARES</span></div><h3 data-i18n="chinaCompanies">中国上市公司</h3><p data-i18n="chinaCompaniesDesc">交易所公告、年度报告、公司治理与行业资料。</p><a class="text-link" href="https://www.cninfo.com.cn/" target="_blank" rel="noopener noreferrer" data-i18n="browseDisclosure">查看信息披露 ↗</a></article>
-          <article class="company-card"><div class="company-card-top"><span class="company-flag">🇺🇸</span><span class="company-market">UNITED STATES · SEC</span></div><h3 data-i18n="usCompanies">美国上市公司</h3><p data-i18n="usCompaniesDesc">SEC 公司申报文件、年度报告和 XBRL 财务数据。</p><a class="text-link" href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener noreferrer" data-i18n="browseDisclosure">查看信息披露 ↗</a></article>
-          <article class="company-card"><div class="company-card-top"><span class="company-flag">🇷🇺</span><span class="company-market">RUSSIA · ISSUER INFO</span></div><h3 data-i18n="ruCompanies">俄罗斯上市公司</h3><p data-i18n="ruCompaniesDesc">发行人公告、公司资料和交易所公开信息。</p><a class="text-link" href="https://www.moex.com/" target="_blank" rel="noopener noreferrer" data-i18n="browseDisclosure">查看信息披露 ↗</a></article>
-        </div>
-        <div class="notice notice-blue"><span class="notice-icon">↗</span><p data-i18n="companyNotice">这些链接指向外部官方资料平台。GVI 尚未复制或再分发其受许可保护的数据。</p></div>
-      </div>
-    </section>
+    <section class="section startup-section" id="startups"><div class="wrap"><div class="section-head"><div><div class="eyebrow dark"><span></span><span data-i18n="startupKicker">STARTUP INTELLIGENCE</span></div><h2 data-i18n-html="startupTitle">追踪科技创新，<em>研究创业生态。</em></h2></div><p data-i18n="startupIntro">全球创业企业数据库的起步结构，后续可接入经授权的企业和融资数据。</p></div><div class="startup-tools"><input id="startupSearch" type="search" placeholder="搜索示例企业或行业" data-i18n-placeholder="startupSearch"><select id="startupSector"><option value="all" data-i18n="allSectors">全部行业</option><option value="AI">AI</option><option value="Robotics">Robotics</option><option value="Semiconductors">Semiconductors</option><option value="Climate">Climate Tech</option></select></div><div class="startup-grid" id="startupGrid"><div class="empty-small" data-i18n="demoOnly">演示数据将在此显示，非真实企业资料。</div></div></div></section>
 
-    <section class="section research-section" id="research">
-      <div class="container research-layout">
-        <div class="research-intro"><div class="eyebrow"><span></span><i data-i18n="researchEyebrow">GVI RESEARCH & INSIGHTS</i></div><h2 data-i18n-html="researchTitle">数据之外，<em>还需要解释。</em></h2><p data-i18n="researchLead">将宏观数据、市场事件与企业披露转化为清晰、可追溯的研究内容。所有报告均应注明作者、发布日期、观察区间和资料来源。</p></div>
-        <div class="research-list">
-          <article><span class="research-number">01</span><div><small data-i18n="researchCatMacro">GLOBAL MACRO</small><h3 data-i18n="researchMacro">全球宏观经济观察</h3><p data-i18n="researchMacroDesc">GDP、通胀、央行政策与主要经济风险事件。</p></div><span class="planned-tag" data-i18n="planned">规划中</span></article>
-          <article><span class="research-number">02</span><div><small data-i18n="researchCatMarkets">EQUITY MARKETS</small><h3 data-i18n="researchMarkets">三大市场定期回顾</h3><p data-i18n="researchMarketsDesc">市场基准、行业表现与上市公司重要披露。</p></div><span class="planned-tag" data-i18n="planned">规划中</span></article>
-          <article><span class="research-number">03</span><div><small data-i18n="researchCatTech">TECHNOLOGY</small><h3 data-i18n="researchTech">全球科技产业专题</h3><p data-i18n="researchTechDesc">人工智能、半导体、机器人和能源科技。</p></div><span class="planned-tag" data-i18n="planned">规划中</span></article>
-        </div>
-      </div>
-    </section>
+    <section class="section ai-section" id="research"><div class="wrap ai-layout"><div><div class="eyebrow"><span></span><span data-i18n="aiKicker">GVI AI RESEARCH DESK</span></div><h2 data-i18n-html="aiTitle">从一个问题，<em>开始一项研究。</em></h2><p data-i18n="aiIntro">未来接入服务器端 Gemini 与联网检索后，可帮助整理公开资料、分析宏观和企业信息，并生成带来源的研究初稿。</p><ul class="feature-list"><li data-i18n="aiFeature1">支持中文、英文、俄语研究问题</li><li data-i18n="aiFeature2">区分事实、推断和未知信息</li><li data-i18n="aiFeature3">保留来源链接与资料日期</li><li data-i18n="aiFeature4">重要内容需人工审核后发布</li></ul></div><div class="ai-box"><div class="ai-box-head"><div><span class="ai-orb">✦</span><b>GVI Research Assistant</b></div><span class="pill pending" id="aiStatus" data-i18n="aiDemo">演示界面</span></div><label for="researchQuestion" data-i18n="researchQuestion">输入研究问题</label><textarea id="researchQuestion" rows="5" placeholder="例如：比较中美俄工业机器人产业的发展趋势，并列出可核实来源。" data-i18n-placeholder="researchPlaceholder"></textarea><div class="ai-box-foot"><span data-i18n="noAdvice">不提供个性化投资建议或交易信号</span><button class="btn btn-primary" id="runResearch" data-i18n="runResearch">开始研究 ↗</button></div><div id="researchOutput" class="research-output" aria-live="polite"><span data-i18n="aiNotConnected">AI 后端尚未连接。配置服务器后，此处显示研究结果和引用来源。</span></div></div></div></section>
 
-    <section class="section method-section" id="method">
-      <div class="container method-layout">
-        <div><div class="eyebrow eyebrow-dark"><span></span><i data-i18n="methodEyebrow">DATA SOURCES & METHODOLOGY</i></div><h2 data-i18n-html="methodTitle">每一个数字，<em>都应该有出处。</em></h2><p data-i18n="methodLead">GVI 区分原始数据、二次整理和研究判断。更新失败时保留上次成功的数据快照，并显示检查时间和数据状态。</p></div>
-        <div class="source-list">
-          <a href="https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api" target="_blank" rel="noopener noreferrer"><b>World Bank Indicators API</b><span data-i18n="worldBankDesc">三国年度 GDP、通胀与失业指标 · 无需 API Key</span><i>↗</i></a>
-          <a href="https://fred.stlouisfed.org/docs/api/fred/" target="_blank" rel="noopener noreferrer"><b>FRED API</b><span data-i18n="fredSourceDesc">美国高频经济数据 · 需要 API Key</span><i>↗</i></a>
-          <a href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener noreferrer"><b>SEC EDGAR</b><span data-i18n="secDesc">美国上市公司监管披露 · 不是股票行情 API</span><i>↗</i></a>
-          <a href="https://www.moex.com/" target="_blank" rel="noopener noreferrer"><b>MOEX</b><span data-i18n="moexDesc">俄罗斯交易所公开信息 · 商业展示前需核实许可</span><i>↗</i></a>
-          <a href="https://www.stats.gov.cn/" target="_blank" rel="noopener noreferrer"><b>National Bureau of Statistics of China</b><span data-i18n="nbsDesc">中国宏观经济官方统计</span><i>↗</i></a>
-        </div>
-      </div>
-      <div class="container methodology-foot"><span data-i18n="methodFoot">数据可能存在延迟、修订、缺失或口径差异。跨国比较前应核对定义、单位、统计周期与发布时间。</span></div>
-    </section>
+    <section class="section report-section" id="reports"><div class="wrap"><div class="section-head"><div><div class="eyebrow dark"><span></span><span data-i18n="reportsKicker">RESEARCH LIBRARY</span></div><h2 data-i18n-html="reportsTitle">研究报告，<em>沉淀长期价值。</em></h2></div><p data-i18n="reportsIntro">正式报告应包含研究日期、数据口径、来源清单和风险说明。以下是报告类型入口。</p></div><div class="report-grid"><article class="card report-card"><span class="report-no">01 / MACRO</span><h3 data-i18n="report1">全球宏观经济观察</h3><p data-i18n="report1d">GDP、通胀、利率、贸易与经济周期。</p><span class="pill demo" data-i18n="template">报告模板</span></article><article class="card report-card"><span class="report-no">02 / EQUITY</span><h3 data-i18n="report2">上市公司研究</h3><p data-i18n="report2d">财务表现、业务结构、竞争环境与风险。</p><span class="pill demo" data-i18n="template">报告模板</span></article><article class="card report-card"><span class="report-no">03 / VENTURE</span><h3 data-i18n="report3">全球科技创业生态</h3><p data-i18n="report3d">技术趋势、初创企业、融资披露与商业模式。</p><span class="pill demo" data-i18n="template">报告模板</span></article></div></div></section>
 
-    <section class="about-section" id="about">
-      <div class="container about-layout">
-        <div><div class="eyebrow"><span></span><i>ABOUT GVI</i></div><h2 data-i18n="aboutTitle">寰创智研 · HUANCHUANG VENTURE RESEARCH</h2><p data-i18n="aboutDesc">一个正在建设中的全球金融与经济研究平台。以透明数据、清晰方法和多语言视角，服务于学习、研究与信息理解。</p></div>
-        <div class="about-symbol" aria-hidden="true">H<span>·</span></div>
-      </div>
-    </section>
+    <section class="section workspace-section" id="workspace"><div class="wrap"><div class="section-head"><div><div class="eyebrow dark"><span></span><span data-i18n="workspaceKicker">INSTITUTIONAL WORKSPACE</span></div><h2 data-i18n-html="workspaceTitle">为研究团队，<em>建立工作空间。</em></h2></div><p data-i18n="workspaceIntro">V6预留机构组织、角色权限、研究项目、协作记录和审计日志。正式账号、数据隔离和机构功能需要连接后端后启用。</p></div><div class="workspace-grid"><div class="workspace-item"><b>01</b><h3 data-i18n="ws1">个人研究档案</h3><p data-i18n="ws1d">收藏公司、关注指标、保存研究问题。</p></div><div class="workspace-item"><b>02</b><h3 data-i18n="ws2">机构团队空间</h3><p data-i18n="ws2d">组织、成员、角色和项目协作。</p></div><div class="workspace-item"><b>03</b><h3 data-i18n="ws3">审核与审计</h3><p data-i18n="ws3d">报告审核、变更记录和访问日志。</p></div></div></div></section>
+
+    <section class="section method-section" id="method"><div class="wrap"><div class="section-head"><div><div class="eyebrow dark"><span></span><span data-i18n="methodKicker">METHODOLOGY & DATA GOVERNANCE</span></div><h2 data-i18n-html="methodTitle">可信研究，<em>从透明开始。</em></h2></div><p data-i18n="methodIntro">数据来源、权限和质量与图表同样重要。GVI不把抓取时间混同于数据发布时间，也不把演示资料混作真实信息。</p></div><div class="method-grid"><div><b>01</b><h3 data-i18n="m1">来源优先</h3><p data-i18n="m1d">优先使用政府、央行、交易所、监管机构和公司正式披露。</p></div><div><b>02</b><h3 data-i18n="m2">时间口径</h3><p data-i18n="m2d">分别记录统计期间、发布日期和系统抓取时间。</p></div><div><b>03</b><h3 data-i18n="m3">授权管理</h3><p data-i18n="m3d">核实数据展示、缓存、翻译、衍生和再分发许可。</p></div><div><b>04</b><h3 data-i18n="m4">人工审核</h3><p data-i18n="m4d">AI生成的研究内容须核验来源、计算和结论。</p></div></div><div class="disclaimer" data-i18n="disclaimer">GVI V6 是金融信息与研究工具项目原型，不是持牌金融机构，不提供个性化投资建议、基金募集、资产管理或交易执行。数据可能延迟、缺失或修订。</div></div></section>
+
+    <section class="contact-band" id="contact"><div class="wrap contact-inner"><div><div class="eyebrow"><span></span><span data-i18n="contactKicker">CONTACT & PARTNERSHIPS</span></div><h2 data-i18n="contactTitle">与 GVI 探索研究合作。</h2><p data-i18n="contactDesc">机构研究、数据合作与产品建议。</p></div><a class="btn btn-primary" href="mailto:research@example.com" data-i18n="contactEmail">联系研究团队 ↗</a></div></section>
   </main>
-
-  <footer class="site-footer">
-    <div class="container footer-main"><a class="brand brand-footer" href="#top"><span class="brand-mark">H</span><span class="brand-copy"><b>寰创智研</b><small>HUANCHUANG VENTURE RESEARCH</small></span></a><p data-i18n="footerMission">研究全球市场，理解经济变化。</p><a href="#top" class="back-top" data-i18n="backTop">返回顶部 ↑</a></div>
-    <div class="container footer-bottom"><span>© <span id="year"></span> GVI · HVR</span><span data-i18n="disclaimer">仅供信息与教育研究，不构成投资建议或证券交易服务。市场数据可能延迟或修订。</span></div>
-  </footer>
-</body>
-</html>
+  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#home"><span class="brand-icon">G</span><span><b>寰创智研</b><small>HUANCHUANG VENTURE RESEARCH</small></span></a><span data-i18n="footerLine">© GVI · 全球金融与创业研究平台预览</span><a href="#method" data-i18n="footerMethod">数据方法与免责声明</a></div></footer>
+</body></html>
